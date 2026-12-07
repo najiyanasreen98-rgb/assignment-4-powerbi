@@ -1,1 +1,16 @@
-# assignment-4-powerbi
+Created a Calculated Column for 'Category Type': Added a calculated column in the Order Details table that combines the 'Category' and 'Sub-Category' columns into a single 'Category Type' column.by using the DAX Category Type = 'Order Details (1)'[Category]&" "&'Order Details (1)'[Sub-Category]
+Calculated Revenue per Order in Order Details Table: Created a calculated column in the Order Details table to compute the revenue (Amount * Quantity) per order by Revenue per Order = 'Order Details (1)'[Amount]*'Order Details (1)'[Quantity]
+Created a Calculated Column to Categorize Sales: Added a calculated column named ‘Sales Category’ in the Order Details table that categorizes each order as 'Above Average' or 'Below Average' based on the Amount value by Sales Category = IF('Order Details (1)'[Amount]>AVERAGE('Order Details (1)'[Amount]),"Above Average","Below Average")
+Calculated Order Count: Defined a measure to count the total number of orders in the Order Details table.by distinctcount function 
+Calculated Average Profit in Delhi: Created a measure to calculate the average profit for orders placed in Delhi.by Average profit in delhi= CALCULATE(AVERAGE('Order Details (1)'[Profit]),'List of Orders (1)'[City])
+Calculated Year-to-Date (YTD) Sales: Defined a measure to calculate the total sales amount accumulated from the earliest order date up to each order date.by YTD Sales = TOTALYTD([Total sales],'List of Orders (1)'[Order Date])
+Sales Target Achievement by Category: Compared actual sales with sales targets by category using a clustered column chart hrom visuals by adding total sales and target sum
+Max Profit Margin by Sub-Category: Analyze the maximum profit margin for each sub-category of products using a donut chart.by Profit Margin = DIVIDE('Order Details (1)'[Profit],'Order Details (1)'[Amount],0) then created a new measure using the formula Max Profit Margin = MAX('Order Details (1)'[Profit Margin]).
+Monthly Sales Trend: Show the trend of monthly sales over time using a line chart.added month from order date and total sales also
+Comparison of Profit and Quantity by Sub-Category: Compare the relationship between profit and quantity sold for different sub-categories using a scatter chart.in x axis sum of Quantity and in y axis sum of profit
+Comparison of Total Sales Amount and Target: Created cards to succinctly display the total sales amount alongside the sales target for quick comparison and analysis. Also, create a multi-row card to display the minimum target for each segment. used category instead of segment and found minumum target by MIN function Min Target = MIN('Sales target (1)'[Target])
+Sales Performance Matrix: Built a matrix view to analyze how actual sales compare to sales targets across different categories and months.by creating date table and made relationship between monthyear columns .
+Geographic Sales Analysis: Visualize total sales on a map by city to identify regional sales patterns.by filled map and added zoom buttons by adding location city and total sales in bubble size
+Sales Distribution by Sub-Category: Represented the sales distribution across different sub-categories using a treemap.by adding category in category and sub category in details and sum of sales in values
+Order Count Analysis by State: Created a funnel chart to visualize the distribution of order counts across different states.category state and values added counter id
+
